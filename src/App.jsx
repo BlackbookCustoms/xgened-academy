@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from '@/contexts/AuthContext';
+import { HubAuthProvider } from '@/contexts/HubAuthContext';
 import { CartProvider } from '@/hooks/useCart';
 import AdminProtectedRoute from '@/components/AdminProtectedRoute';
 
@@ -17,6 +18,9 @@ import StatusCheckPage from '@/pages/StatusCheckPage';
 
 import AdminLoginPage from '@/pages/AdminLoginPage';
 import AdminDashboard from '@/pages/AdminDashboard';
+
+import HubHomePage from '@/pages/hub/HomePage';
+import HubSubscriptionPlansPage from '@/pages/hub/SubscriptionPlansPage';
 
 function App() {
   return (
@@ -43,6 +47,9 @@ function App() {
                 </AdminProtectedRoute>
               }
             />
+
+            <Route path="/hub" element={<HubAuthProvider><HubHomePage /></HubAuthProvider>} />
+            <Route path="/hub/subscription-plans" element={<HubAuthProvider><HubSubscriptionPlansPage /></HubAuthProvider>} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
