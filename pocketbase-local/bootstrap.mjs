@@ -144,6 +144,13 @@ const seeds = [
   { key: 'qr_video_url',           label: 'QR landing video URL',  kind: 'url',       value: '' },
   { key: 'notifications_email',    label: 'Notifications recipient',kind: 'text',     value: 'admin@xgened.email' },
   { key: 'public_site_url',        label: 'Public site URL',       kind: 'url',       value: 'http://localhost:3000' },
+  // Email templates — {first_name} placeholder is replaced at send time
+  { key: 'email_accepted_subject',  label: 'Email — accepted (subject)', kind: 'text',      value: 'Your XGEN Academy application has been accepted! 🎉' },
+  { key: 'email_accepted_body',     label: 'Email — accepted (HTML body)', kind: 'multiline', value: '<h2>Congratulations, {first_name}!</h2><p>Your application to XGEN Academy has been <strong>accepted</strong>. Our team will be in touch shortly with next steps.</p><p>Welcome aboard.<br>— XGEN Academy</p>' },
+  { key: 'email_rejected_subject',  label: 'Email — rejected (subject)', kind: 'text',      value: 'Update on your XGEN Academy application' },
+  { key: 'email_rejected_body',     label: 'Email — rejected (HTML body)', kind: 'multiline', value: '<p>Hi {first_name},</p><p>Thank you for your interest in XGEN Academy. After careful review, we are unable to move forward with your application at this time. We wish you the very best in your career journey.</p><p>— XGEN Academy</p>' },
+  { key: 'email_reviewing_subject', label: 'Email — reviewing (subject)',kind: 'text',      value: 'Your XGEN Academy application is under review' },
+  { key: 'email_reviewing_body',    label: 'Email — reviewing (HTML body)', kind: 'multiline', value: '<p>Hi {first_name},</p><p>Just a quick note: your application has moved to the <strong>review</strong> stage. Our team is taking a closer look. You\'ll hear from us with a decision soon.</p><p>— XGEN Academy</p>' },
 ];
 
 for (const s of seeds) {
