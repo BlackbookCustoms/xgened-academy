@@ -3,8 +3,8 @@
 import PocketBase from 'pocketbase';
 
 const PB_URL = process.env.PB_URL || 'http://127.0.0.1:8090';
-const ADMIN_EMAIL = process.env.PB_ADMIN_EMAIL || 'admin@xgened.email';
-const ADMIN_PASSWORD = process.env.PB_ADMIN_PASSWORD || 'DevAdmin123!';
+const ADMIN_EMAIL = process.env.PB_ADMIN_EMAIL || '1@xgened.email';
+const ADMIN_PASSWORD = process.env.PB_ADMIN_PASSWORD || 'XgenedX1!';
 
 const pb = new PocketBase(PB_URL);
 await pb.collection('_superusers').authWithPassword(ADMIN_EMAIL, ADMIN_PASSWORD);
