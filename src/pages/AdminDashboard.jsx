@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 import { FileText, MessageSquare, Newspaper, Settings } from 'lucide-react';
 import AdminHeader from '@/components/AdminHeader';
+import AdminStats from '@/components/AdminStats';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { NewsProvider } from '@/contexts/NewsContext';
 import ApplicationsTab from '@/components/ApplicationsTab';
@@ -19,6 +20,7 @@ const AdminDashboard = () => {
       <AdminHeader />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <AdminStats />
         <NewsProvider>
           <Tabs defaultValue="applications" className="w-full">
             <TabsList className="bg-white border border-gray-200 p-1 rounded-xl shadow-sm mb-8 inline-flex h-auto">
