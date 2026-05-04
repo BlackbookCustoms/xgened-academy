@@ -5,10 +5,12 @@ import { useSiteContent } from '@/hooks/useSiteContent';
 
 const Footer = () => {
   const { get } = useSiteContent();
-  const email   = get('contact_email',   'info@xgenacademy.com');
-  const phone   = get('contact_phone',   '+1 (661)-588-3841');
-  const address = get('contact_address', '10120 Rosedale Highway\nBakersfield, CA, 93312');
+  const email      = get('contact_email',           'info@xgenacademy.com');
+  const recipients = get('contact_email_recipients', email);   // mailto target — falls back to display
+  const phone      = get('contact_phone',           '+1 (661)-588-3841');
+  const address    = get('contact_address',         '10120 Rosedale Highway\nBakersfield, CA, 93312');
   const phoneHref = 'tel:' + phone.replace(/[^+0-9]/g, '');
+  const mailtoHref = `mailto:${recipients.split(',').map((r) => r.trim()).filter(Boolean).join(',')}`;
   const addressLines = address.split('\n');
 
   return (
@@ -32,7 +34,7 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <Mail size={18} className="text-blue-400 shrink-0" />
-                <a href={`mailto:${email}`} className="text-gray-300 hover:text-white transition-colors">{email}</a>
+                <a href={mailtoHref} className="text-gray-300 hover:text-white transition-colors">{email}</a>
               </div>
               <div className="flex items-center gap-3">
                 <Phone size={18} className="text-blue-400 shrink-0" />
