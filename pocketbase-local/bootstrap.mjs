@@ -151,6 +151,10 @@ const seeds = [
   { key: 'email_rejected_body',     label: 'Email — rejected (HTML body)', kind: 'multiline', value: '<p>Hi {first_name},</p><p>Thank you for your interest in XGEN Academy. After careful review, we are unable to move forward with your application at this time. We wish you the very best in your career journey.</p><p>— XGEN Academy</p>' },
   { key: 'email_reviewing_subject', label: 'Email — reviewing (subject)',kind: 'text',      value: 'Your XGEN Academy application is under review' },
   { key: 'email_reviewing_body',    label: 'Email — reviewing (HTML body)', kind: 'multiline', value: '<p>Hi {first_name},</p><p>Just a quick note: your application has moved to the <strong>review</strong> stage. Our team is taking a closer look. You\'ll hear from us with a decision soon.</p><p>— XGEN Academy</p>' },
+  // Hub subscription plan prices (yearly, USD)
+  { key: 'plan_base_price',         label: 'Hub plan price — Base ($)',     kind: 'text',      value: '599' },
+  { key: 'plan_preferred_price',    label: 'Hub plan price — Preferred ($)',kind: 'text',      value: '799' },
+  { key: 'plan_founder_price',      label: 'Hub plan price — Founder ($)',  kind: 'text',      value: '999' },
 ];
 
 for (const s of seeds) {

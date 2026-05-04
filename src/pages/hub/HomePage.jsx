@@ -6,8 +6,13 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import Header from '@/components/hub/Header';
 import Footer from '@/components/hub/Footer';
 import { Users, TrendingUp, Award, CheckCircle } from 'lucide-react';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 const HomePage = () => {
+  const { get } = useSiteContent();
+  const basePrice      = get('plan_base_price', '599');
+  const preferredPrice = get('plan_preferred_price', '799');
+  const founderPrice   = get('plan_founder_price', '999');
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
       <Helmet>
@@ -99,7 +104,7 @@ const HomePage = () => {
               <CardHeader>
                 <CardTitle className="text-2xl text-gray-900">Base</CardTitle>
                 <div className="text-4xl font-bold text-gray-900 mt-2">
-                  $599<span className="text-base font-normal text-gray-500">/year</span>
+                  ${basePrice}<span className="text-base font-normal text-gray-500">/year</span>
                 </div>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col">
@@ -131,7 +136,7 @@ const HomePage = () => {
               <CardHeader>
                 <CardTitle className="text-2xl text-gray-900">Preferred</CardTitle>
                 <div className="text-4xl font-bold text-gray-900 mt-2">
-                  $799<span className="text-base font-normal text-gray-500">/year</span>
+                  ${preferredPrice}<span className="text-base font-normal text-gray-500">/year</span>
                 </div>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col">
@@ -160,7 +165,7 @@ const HomePage = () => {
               <CardHeader>
                 <CardTitle className="text-2xl text-gray-900">Founder</CardTitle>
                 <div className="text-4xl font-bold text-gray-900 mt-2">
-                  $999<span className="text-base font-normal text-gray-500">/year</span>
+                  ${founderPrice}<span className="text-base font-normal text-gray-500">/year</span>
                 </div>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col">

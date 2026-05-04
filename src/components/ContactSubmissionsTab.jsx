@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Search, ArrowUpDown, AlertCircle, Eye, RefreshCw, MessageSquare } from 'lucide-react';
+import { Search, ArrowUpDown, AlertCircle, Eye, RefreshCw, MessageSquare, Download } from 'lucide-react';
 import { supabase } from '@/lib/customSupabaseClient';
+import { exportContactsCSV } from '@/lib/applicationUtils';
 import { Button } from '@/components/ui/button';
 import ContactSubmissionDetailModal from './ContactSubmissionDetailModal';
 
@@ -71,8 +72,17 @@ const ContactSubmissionsTab = () => {
             />
           </div>
           <Button onClick={toggleSort} variant="outline" className="gap-2 shrink-0">
-            <ArrowUpDown size={16} /> 
+            <ArrowUpDown size={16} />
             {sortOrder === 'desc' ? 'Newest First' : 'Oldest First'}
+          </Button>
+          <Button
+            onClick={() => exportContactsCSV(filteredSubmissions)}
+            disabled={filteredSubmissions.length === 0}
+            variant="outline"
+            className="gap-2 shrink-0 disabled:opacity-50"
+            title={filteredSubmissions.length === 0 ? 'Nothing to export' : `Export ${filteredSubmissions.length} contact(s) as CSV`}
+          >
+            <Download size={16} /> CSV
           </Button>
           <Button onClick={fetchSubmissions} variant="outline" size="icon" title="Refresh">
             <RefreshCw size={16} className={isLoading ? "animate-spin text-blue-600" : "text-gray-600"} />

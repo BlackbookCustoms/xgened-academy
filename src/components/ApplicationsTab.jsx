@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Filter, RefreshCw, Eye, AlertCircle, FileText, Calendar, Mail } from 'lucide-react';
+import { Search, Filter, RefreshCw, Eye, AlertCircle, FileText, Calendar, Mail, Download } from 'lucide-react';
 import { supabase } from '@/lib/customSupabaseClient';
+import { exportToCSV } from '@/lib/applicationUtils';
 import ApplicationDetailModal from '@/components/ApplicationDetailModal';
 import { Button } from '@/components/ui/button';
 
@@ -62,10 +63,21 @@ const ApplicationsTab = () => {
           <h2 className="text-2xl font-bold text-gray-900">Applications</h2>
           <p className="text-gray-500 mt-1">Review and process incoming submissions</p>
         </div>
-        <Button onClick={fetchApplications} variant="outline" className="gap-2">
-          <RefreshCw size={16} className={isLoading ? "animate-spin" : ""} />
-          Refresh
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            onClick={() => exportToCSV(filteredApps)}
+            disabled={filteredApps.length === 0}
+            variant="outline"
+            className="gap-2 disabled:opacity-50"
+            title={filteredApps.length === 0 ? 'No applications to export' : `Export ${filteredApps.length} application(s) as CSV`}
+          >
+            <Download size={16} /> Export CSV
+          </Button>
+          <Button onClick={fetchApplications} variant="outline" className="gap-2">
+            <RefreshCw size={16} className={isLoading ? "animate-spin" : ""} />
+            Refresh
+          </Button>
+        </div>
       </div>
 
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">

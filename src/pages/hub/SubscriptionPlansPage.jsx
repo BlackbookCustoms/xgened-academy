@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useHubAuth } from '@/contexts/HubAuthContext';
+import { useSiteContent } from '@/hooks/useSiteContent';
 import Header from '@/components/hub/Header';
 import Footer from '@/components/hub/Footer';
 import { Check, X, AlertCircle } from 'lucide-react';
@@ -11,6 +12,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const SubscriptionPlansPage = () => {
   const { isAdmin } = useHubAuth();
+  const { get } = useSiteContent();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -23,7 +25,7 @@ const SubscriptionPlansPage = () => {
     {
       name: 'Base',
       tierId: 'tier3',
-      price: 599,
+      price: Number(get('plan_base_price', '599')) || 599,
       description: 'Essential access to candidate profiles',
       features: [
         { name: 'Candidate Profiles', included: true },
@@ -39,7 +41,7 @@ const SubscriptionPlansPage = () => {
     {
       name: 'Preferred',
       tierId: 'tier2',
-      price: 799,
+      price: Number(get('plan_preferred_price', '799')) || 799,
       description: 'Advanced insights and instructor access',
       popular: true,
       features: [
@@ -56,7 +58,7 @@ const SubscriptionPlansPage = () => {
     {
       name: 'Founder',
       tierId: 'tier1',
-      price: 999,
+      price: Number(get('plan_founder_price', '999')) || 999,
       description: 'Complete access with direct candidate communication',
       features: [
         { name: 'Candidate Profiles', included: true },
