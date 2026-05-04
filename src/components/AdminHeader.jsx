@@ -1,15 +1,15 @@
 import React from 'react';
 import { LogOut, ShieldAlert } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useAdminAuth } from '@/contexts/AdminAuthContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 
 const AdminHeader = () => {
-  const { logout } = useAdminAuth();
+  const { logout } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate('/admin-login');
   };
 

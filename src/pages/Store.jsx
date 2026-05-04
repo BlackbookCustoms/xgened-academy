@@ -8,8 +8,8 @@ const Store = () => {
   return (
     <>
       <Helmet>
-        <title>Red Team Gear Store - Professional Equipment</title>
-        <meta name="description" content="Official Red Team Arsenal store. Get the best hardware, merchandise, and digital tools for cybersecurity professionals." />
+        <title>Store - XGEN Academy</title>
+        <meta name="description" content="Official XGEN Academy store. Apparel, gear, and resources for our students and supporters." />
       </Helmet>
       <div className="max-w-7xl mx-auto px-4 py-8">
         <motion.div

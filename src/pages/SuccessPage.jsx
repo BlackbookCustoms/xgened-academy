@@ -9,7 +9,7 @@ const SuccessPage = () => {
   return (
     <>
       <Helmet>
-        <title>Order Successful - Red Team Arsenal</title>
+        <title>Order Successful - XGEN Academy</title>
         <meta name="description" content="Your order has been successfully placed." />
       </Helmet>
       <div className="min-h-[80vh] flex items-center justify-center px-4">
@@ -41,7 +41,7 @@ const SuccessPage = () => {
             </Link>
             <Link to="/" className="block w-full">
               <Button variant="ghost" className="w-full text-slate-400 hover:text-white hover:bg-white/5 py-6 rounded-xl">
-                Return to Arsenal <ArrowRight className="ml-2 w-4 h-4" />
+                Return Home <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
           </div>

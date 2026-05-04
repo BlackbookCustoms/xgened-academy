@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { Lock, Mail, ShieldCheck, AlertCircle } from 'lucide-react';
-import { useAdminAuth } from '@/contexts/AdminAuthContext';
+import { useAuth } from '@/contexts/AuthContext';
+import { isAdminEmail } from '@/lib/admin';
 import { Button } from '@/components/ui/button';
 
 const AdminLoginPage = () => {
@@ -10,7 +11,7 @@ const AdminLoginPage = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { login } = useAdminAuth();
+  const { login, logout } = useAuth();
   const navigate = useNavigate();
 
   const validateEmail = (email) => {
@@ -36,14 +37,22 @@ const AdminLoginPage = () => {
     }
 
     setIsSubmitting(true);
-    
+
     try {
       const response = await login(email, password);
-      if (response.success) {
-        navigate('/admin-dashboard');
-      } else {
-        setError(response.error || 'Authentication failed.');
+      if (response.error) {
+        setError(response.error.message || 'Invalid email or password.');
+        return;
       }
+
+      const signedInEmail = response.data?.user?.email;
+      if (!isAdminEmail(signedInEmail)) {
+        await logout();
+        setError('This account does not have admin access.');
+        return;
+      }
+
+      navigate('/admin-dashboard');
     } catch (err) {
       setError('An unexpected error occurred.');
     } finally {

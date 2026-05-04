@@ -152,7 +152,7 @@ function ProductDetailPage() {
   return (
     <>
       <Helmet>
-        <title>{product.title} - Red Team Arsenal Store</title>
+        <title>{product.title} - XGEN Academy Store</title>
         <meta name="description" content={product.description?.substring(0, 160) || product.title} />
       </Helmet>
       <div className="max-w-7xl mx-auto p-6">

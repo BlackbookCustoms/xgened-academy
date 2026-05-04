@@ -86,7 +86,7 @@ const Header = () => {
 
             {user ? (
               <div className="flex items-center gap-4">
-                <RouterLink to="/admin" className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">
+                <RouterLink to="/admin-dashboard" className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">
                   Dashboard
                 </RouterLink>
                 <Button 
@@ -175,7 +175,7 @@ const Header = () => {
                 {user ? (
                   <div className="flex flex-col gap-2">
                     <RouterLink
-                      to="/admin"
+                      to="/admin-dashboard"
                       className="text-center font-bold text-lg py-3 px-4 rounded-xl bg-blue-50 text-blue-600 transition-colors"
                       onClick={() => setMobileMenuOpen(false)}
                     >
