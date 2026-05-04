@@ -22,6 +22,9 @@ import AdminDashboard from '@/pages/AdminDashboard';
 import HubHomePage from '@/pages/hub/HomePage';
 import HubSubscriptionPlansPage from '@/pages/hub/SubscriptionPlansPage';
 
+import QrLandingPage from '@/pages/QrLandingPage';
+import AseLandingPage from '@/pages/AseLandingPage';
+
 function App() {
   return (
     <AuthProvider>
@@ -50,6 +53,9 @@ function App() {
 
             <Route path="/hub" element={<HubAuthProvider><HubHomePage /></HubAuthProvider>} />
             <Route path="/hub/subscription-plans" element={<HubAuthProvider><HubSubscriptionPlansPage /></HubAuthProvider>} />
+
+            <Route path="/qr" element={<QrLandingPage />} />
+            <Route path="/ase" element={<AseLandingPage />} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
