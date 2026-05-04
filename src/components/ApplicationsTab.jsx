@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Filter, RefreshCw, Eye, AlertCircle, FileText, Calendar, Mail, Download } from 'lucide-react';
+import { Search, Filter, RefreshCw, Eye, AlertCircle, FileText, Calendar, Mail, Download, CheckCircle2, XCircle, Clock } from 'lucide-react';
 import { supabase } from '@/lib/customSupabaseClient';
 import { exportToCSV } from '@/lib/applicationUtils';
 import ApplicationDetailModal from '@/components/ApplicationDetailModal';
 import { Button } from '@/components/ui/button';
+import { useToast } from '@/components/ui/use-toast';
 
 const ApplicationsTab = () => {
   const [applications, setApplications] = useState([]);
@@ -12,6 +13,8 @@ const ApplicationsTab = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedApp, setSelectedApp] = useState(null);
+  const [pendingId, setPendingId] = useState(null);     // row currently mid-transition
+  const { toast } = useToast();
 
   const fetchApplications = async () => {
     setIsLoading(true);
@@ -34,6 +37,30 @@ const ApplicationsTab = () => {
 
   const handleStatusUpdate = (appId, newStatus) =>
     setApplications(prev => prev.map(app => app.id === appId ? { ...app, status: newStatus } : app));
+
+  const quickStatus = async (app, newStatus, label) => {
+    if (!window.confirm(
+      `Mark ${app.first_name || ''} ${app.last_name || ''}'s application as ${label}? ` +
+      (newStatus === 'accepted' || newStatus === 'rejected'
+        ? 'They will be emailed automatically.' : '')
+    )) return;
+    setPendingId(app.id);
+    try {
+      const { error } = await supabase
+        .from('applications')
+        .update({ status: newStatus })
+        .eq('id', app.id)
+        .select()
+        .single();
+      if (error) throw error;
+      handleStatusUpdate(app.id, newStatus);
+      toast({ title: 'Status updated', description: `${app.first_name || 'Applicant'} → ${label}.` });
+    } catch (err) {
+      toast({ title: 'Update failed', description: err?.message || 'Please try again.', variant: 'destructive' });
+    } finally {
+      setPendingId(null);
+    }
+  };
 
   const filteredApps = applications.filter(app => {
     const searchLower = searchTerm.toLowerCase();
@@ -163,9 +190,44 @@ const ApplicationsTab = () => {
                     </td>
                     <td className="px-6 py-4">{statusBadge(app.status)}</td>
                     <td className="px-6 py-4 text-right">
-                      <Button onClick={() => setSelectedApp(app)} variant="ghost" size="sm" className="text-blue-600 hover:bg-blue-50">
-                        <Eye size={16} className="mr-2" /> View
-                      </Button>
+                      <div className="flex justify-end items-center gap-1">
+                        {app.status !== 'reviewing' && (
+                          <Button
+                            onClick={() => quickStatus(app, 'reviewing', 'Reviewing')}
+                            disabled={pendingId === app.id}
+                            variant="ghost" size="sm"
+                            className="text-blue-600 hover:bg-blue-50 px-2"
+                            title="Mark as Reviewing"
+                          >
+                            <Clock size={16} />
+                          </Button>
+                        )}
+                        {app.status !== 'accepted' && (
+                          <Button
+                            onClick={() => quickStatus(app, 'accepted', 'Accepted')}
+                            disabled={pendingId === app.id}
+                            variant="ghost" size="sm"
+                            className="text-green-600 hover:bg-green-50 px-2"
+                            title="Accept (will email applicant)"
+                          >
+                            <CheckCircle2 size={16} />
+                          </Button>
+                        )}
+                        {app.status !== 'rejected' && (
+                          <Button
+                            onClick={() => quickStatus(app, 'rejected', 'Rejected')}
+                            disabled={pendingId === app.id}
+                            variant="ghost" size="sm"
+                            className="text-red-600 hover:bg-red-50 px-2"
+                            title="Reject (will email applicant)"
+                          >
+                            <XCircle size={16} />
+                          </Button>
+                        )}
+                        <Button onClick={() => setSelectedApp(app)} variant="ghost" size="sm" className="text-gray-600 hover:bg-gray-50 ml-1">
+                          <Eye size={16} className="mr-2" /> View
+                        </Button>
+                      </div>
                     </td>
                   </tr>
                 ))}
