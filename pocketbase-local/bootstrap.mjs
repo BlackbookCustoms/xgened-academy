@@ -86,17 +86,34 @@ const collections = [
   {
     name: 'news',
     type: 'base',
-    listRule: 'published = true',     // public can see only published
-    viewRule: 'published = true',
+    listRule: '',
+    viewRule: '',
     createRule: null,                 // admin-only
     updateRule: null,
     deleteRule: null,
     fields: [
       text('title', { required: true }),
+      text('description'),
       editor('content'),
       url('image_url'),
       bool('published'),
     ],
+  },
+  {
+    name: 'site_content',
+    type: 'base',
+    listRule: '',
+    viewRule: '',
+    createRule: null,
+    updateRule: null,
+    deleteRule: null,
+    fields: [
+      text('key', { required: true }),
+      text('label'),
+      text('kind'),                   // 'text' | 'multiline' | 'url'
+      text('value'),
+    ],
+    indexes: ['CREATE UNIQUE INDEX `idx_site_content_key` ON `site_content` (`key`)'],
   },
 ];
 
@@ -111,6 +128,32 @@ for (const def of collections) {
     console.log(`+ created ${def.name}`);
   } catch (err) {
     console.error(`! failed ${def.name}:`, err?.response || err?.message || err);
+  }
+}
+
+// Seed default site_content rows so the admin Site Content tab has something
+// to render the first time you open it. Idempotent — skips existing keys.
+const seeds = [
+  { key: 'contact_email',          label: 'Contact email',         kind: 'text',      value: 'info@xgenacademy.com' },
+  { key: 'contact_phone',          label: 'Contact phone',         kind: 'text',      value: '+1 (661) 588-3841' },
+  { key: 'contact_address',        label: 'Contact address',       kind: 'multiline', value: '10120 Rosedale Highway\nBakersfield, CA 93312' },
+  { key: 'homepage_hero_title',    label: 'Homepage hero title',   kind: 'text',      value: 'Capacity to THINK.' },
+  { key: 'homepage_hero_subtitle', label: 'Homepage hero subtitle',kind: 'multiline', value: 'Building tomorrow\'s technical leaders through ASE-aligned framework.' },
+  { key: 'qr_hero_title',          label: 'QR landing hero title', kind: 'text',      value: 'Your Future Starts Here' },
+  { key: 'qr_video_url',           label: 'QR landing video URL',  kind: 'url',       value: '' },
+];
+
+for (const s of seeds) {
+  try {
+    await pb.collection('site_content').getFirstListItem(`key = '${s.key}'`);
+    console.log(`✓ site_content[${s.key}] already seeded`);
+  } catch {
+    try {
+      await pb.collection('site_content').create(s);
+      console.log(`+ seeded site_content[${s.key}]`);
+    } catch (err) {
+      console.error(`! seed failed for ${s.key}:`, err?.response || err?.message);
+    }
   }
 }
 

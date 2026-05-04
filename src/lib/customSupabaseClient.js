@@ -8,6 +8,20 @@ export const pb = new PocketBase(PB_URL);
 
 const ADMIN_AUTH_COLLECTION = '_superusers';
 
+// PocketBase uses `created` / `updated`; consumer code expects Supabase's
+// `created_at` / `updated_at`. Translate field names in both directions.
+const FIELD_ALIASES = { created_at: 'created', updated_at: 'updated' };
+const aliasField = (f) => FIELD_ALIASES[f] || f;
+const aliasFilter = (s) =>
+  Object.entries(FIELD_ALIASES).reduce(
+    (acc, [from, to]) => acc.replace(new RegExp(`\\b${from}\\b`, 'g'), to),
+    s,
+  );
+const decorateRecord = (r) => {
+  if (!r || typeof r !== 'object') return r;
+  return { ...r, created_at: r.created, updated_at: r.updated };
+};
+
 const wrapUser = (record, token) => ({
   id: record?.id,
   email: record?.email,
@@ -45,10 +59,10 @@ class TableQuery {
   delete()     { this._mode = 'delete'; return this; }
 
   // --- filters/sort ---
-  eq(field, value) { this.filters.push({ field, op: '=',  value }); return this; }
-  neq(field, value) { this.filters.push({ field, op: '!=', value }); return this; }
+  eq(field, value)  { this.filters.push({ field: aliasField(field), op: '=',  value }); return this; }
+  neq(field, value) { this.filters.push({ field: aliasField(field), op: '!=', value }); return this; }
   order(field, opts = {}) {
-    this.sort = (opts.ascending === false ? '-' : '+') + field;
+    this.sort = (opts.ascending === false ? '-' : '+') + aliasField(field);
     return this;
   }
   single() { this._returnSingle = true; return this._exec(); }
@@ -64,22 +78,23 @@ class TableQuery {
 
   async _exec() {
     const collection = pb.collection(this.table);
+    const filter = aliasFilter(this._filter());
     try {
       if (this._mode === 'insert') {
         const created = [];
-        for (const r of this._mutationData) created.push(await collection.create(r));
+        for (const r of this._mutationData) created.push(decorateRecord(await collection.create(r)));
         return { data: this._returnSingle ? created[0] : created, error: null };
       }
 
       if (this._mode === 'update') {
-        const records = await collection.getFullList({ filter: this._filter() });
+        const records = await collection.getFullList({ filter });
         const updated = [];
-        for (const r of records) updated.push(await collection.update(r.id, this._mutationData));
+        for (const r of records) updated.push(decorateRecord(await collection.update(r.id, this._mutationData)));
         return { data: updated, error: null };
       }
 
       if (this._mode === 'delete') {
-        const records = await collection.getFullList({ filter: this._filter() });
+        const records = await collection.getFullList({ filter });
         for (const r of records) await collection.delete(r.id);
         return { data: null, error: null };
       }
@@ -87,17 +102,17 @@ class TableQuery {
       // select (default)
       if (this._returnSingle) {
         try {
-          const data = await collection.getFirstListItem(this._filter() || '');
+          const data = decorateRecord(await collection.getFirstListItem(filter || ''));
           return { data, error: null };
         } catch (err) {
           if (err?.status === 404) return { data: null, error: { message: 'Not found', code: 'PGRST116' } };
           throw err;
         }
       }
-      const data = await collection.getFullList({
-        filter: this._filter(),
+      const data = (await collection.getFullList({
+        filter,
         sort: this.sort || undefined,
-      });
+      })).map(decorateRecord);
       return { data, error: null };
     } catch (err) {
       return { data: null, error: { message: err?.message || 'Request failed', original: err } };

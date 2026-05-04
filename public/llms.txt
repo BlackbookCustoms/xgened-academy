@@ -1,0 +1,13 @@
+## Pages
+- [- XGEN Academy News](/newsdetail): No description available
+- [- XGEN Academy Store](/productdetail): No description available
+- [Admin Login - XGEN Portal](/adminlogin): No description available
+- [ASE Module — XGEN Academy](/aselanding): ASE-aligned training module from XGEN Academy. Coming soon.
+- [Check Application Status - XGEN Academy](/statuscheck): No description available
+- [Dashboard - Admin Portal](/admindashboard): No description available
+- [Latest News - XGEN Academy](/newslist): Stay updated with the latest news, announcements, and insights from XGEN Academy.
+- [Login - XGEN Academy](/login): No description available
+- [Order Successful - XGEN Academy](/success): Your order has been successfully placed.
+- [Store - XGEN Academy](/store): Official XGEN Academy store. Apparel, gear, and resources for our students and supporters.
+- [Student Application - XGEN Academy](/apply): Apply to XGEN Academy. Complete our comprehensive student application process.
+- [XGEN Academy — Your Future Starts Here](/qrlanding): Scanned a QR code? You
