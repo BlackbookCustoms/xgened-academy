@@ -127,7 +127,7 @@ const ApplicationDetailModal = ({ application, onClose, onUpdateStatus }) => {
         <div className="flex-1 overflow-y-auto p-6 admin-scroll">
           <Section title="Contact Information" icon={User}>
             <Field label="Email" value={application.email} />
-            <Field label="Phone" value={application.phone} />
+            <Field label="Phone" value={application.phone_number || application.phone} />
             <Field label="Address" value={`${application.address}, ${application.city}, ${application.state} ${application.zip_code}`} fullWidth />
             <Field label="Date of Birth" value={application.date_of_birth} />
           </Section>

@@ -195,4 +195,36 @@ try {
   console.error('! failed adding news.image:', err?.response || err?.message || err);
 }
 
+// Ensure the applications collection has all fields the form submits.
+// The form had recommenders + video that were silently dropped by PB.
+try {
+  const apps = await pb.collections.getOne('applications');
+  const wantFields = [
+    { name: 'recommender_1_name',         type: 'text' },
+    { name: 'recommender_1_relationship', type: 'text' },
+    { name: 'recommender_1_phone',        type: 'text' },
+    { name: 'recommender_1_email',        type: 'email' },
+    { name: 'recommender_2_name',         type: 'text' },
+    { name: 'recommender_2_relationship', type: 'text' },
+    { name: 'recommender_2_phone',        type: 'text' },
+    { name: 'recommender_2_email',        type: 'email' },
+    { name: 'video_testimonial_url',      type: 'url' },
+  ];
+  let added = 0;
+  for (const f of wantFields) {
+    if (!apps.fields.find(x => x.name === f.name)) {
+      apps.fields.push(f);
+      added++;
+    }
+  }
+  if (added > 0) {
+    await pb.collections.update(apps.id, apps);
+    console.log(`+ added ${added} field(s) to applications`);
+  } else {
+    console.log('✓ applications fields all present');
+  }
+} catch (err) {
+  console.error('! failed adding applications fields:', err?.response || err?.message || err);
+}
+
 console.log('\nDone. Admin UI: http://127.0.0.1:8090/_/');

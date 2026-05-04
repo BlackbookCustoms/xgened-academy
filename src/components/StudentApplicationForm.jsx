@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { uploadVideoToSupabase } from '@/lib/applicationUtils';
 
 const INITIAL_STATE = {
-  first_name: '', last_name: '', email: '', phone: '', address: '', city: '', state: '', zip_code: '',
+  first_name: '', last_name: '', email: '', phone_number: '', address: '', city: '', state: '', zip_code: '',
   date_of_birth: '', current_school: '', grade_level: '',
   parent_name: '', parent_email: '', parent_phone: '',
   emergency_contact_name: '', emergency_relationship: '', emergency_phone: '', allergies_medical_conditions: '',
@@ -22,7 +22,18 @@ const INITIAL_STATE = {
   facebook_url: '', instagram_url: '', twitter_url: '', snapchat_url: '', tiktok_url: ''
 };
 
-const SKILL_OPTIONS = ['Leadership', 'Social Media', 'Video Creation', 'Teaching', 'Public Speaking', 'Coding', 'Design'];
+// Skills relevant to a 16-week ASE-aligned automotive technician program.
+// Generic soft skills + a few program-relevant specifics.
+const SKILL_OPTIONS = [
+  'Mechanical Aptitude',
+  'Tool Familiarity',
+  'Electrical Diagnostics',
+  'Customer Service',
+  'Problem Solving',
+  'Communication',
+  'Time Management',
+  'Leadership',
+];
 
 const StudentApplicationForm = ({ applicationType = 'student', employerData = null, onBack = null }) => {
   const { toast } = useToast();
@@ -143,7 +154,7 @@ const StudentApplicationForm = ({ applicationType = 'student', employerData = nu
             <div><label className="text-sm font-bold block mb-1 text-gray-700">Last Name *</label><input required name="last_name" value={formData.last_name} onChange={handleChange} className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 text-black border-gray-300" /></div>
           </div>
           <div><label className="text-sm font-bold block mb-1 text-gray-700">Email *</label><input type="email" required name="email" value={formData.email} onChange={handleChange} className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 text-black border-gray-300" /></div>
-          <div><label className="text-sm font-bold block mb-1 text-gray-700">Phone</label><input name="phone" value={formData.phone} onChange={handleChange} className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 text-black border-gray-300" /></div>
+          <div><label className="text-sm font-bold block mb-1 text-gray-700">Phone</label><input name="phone_number" value={formData.phone} onChange={handleChange} className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 text-black border-gray-300" /></div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="col-span-2 md:col-span-4"><label className="text-sm font-bold block mb-1 text-gray-700">Address</label><input name="address" value={formData.address} onChange={handleChange} className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 text-black border-gray-300" /></div>
             <div className="col-span-2"><label className="text-sm font-bold block mb-1 text-gray-700">City</label><input name="city" value={formData.city} onChange={handleChange} className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 text-black border-gray-300" /></div>
