@@ -16,12 +16,10 @@ const HomePage = () => {
       <ProgramOverview />
       <AiVrBayRh />
       
-      {/* XG Hub Link Section */}
+      {/* XG Hub Link Section — points to internal /hub now that the hub is folded in */}
       <section className="w-full bg-white py-16 md:py-24 flex justify-center items-center px-4 sm:px-6 lg:px-8">
         <motion.a
-          href="https://hub.xgened.email"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/hub"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

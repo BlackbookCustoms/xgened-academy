@@ -3,13 +3,18 @@ import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { ChevronDown, Facebook, Instagram } from 'lucide-react';
 import { Link } from 'react-scroll';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 const HeroSection = () => {
+  const { get } = useSiteContent();
+  const heroTitle    = get('homepage_hero_title',    'innovation starts here.');
+  const heroSubtitle = get('homepage_hero_subtitle', 'Master the skills, lead the future.');
+  const seoTitle     = `${heroTitle.replace(/\.$/, '')} — ${heroSubtitle.replace(/\.$/, '')}`;
   return (
     <>
       <Helmet>
-        <title>innovation starts here - Master the skills, lead the future.</title>
-        <meta name="description" content="innovation starts here. Master the skills, lead the future. XGEN Academy provides comprehensive technical training and professional development." />
+        <title>{seoTitle}</title>
+        <meta name="description" content={`${heroTitle} ${heroSubtitle} XGEN Academy provides comprehensive technical training and professional development.`} />
       </Helmet>
 
       <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 md:pt-32">
@@ -35,9 +40,9 @@ const HeroSection = () => {
               className="h-20 sm:h-28 md:h-36 lg:h-48 w-auto object-contain drop-shadow-2xl brightness-110 mb-8 md:mb-12" 
             />
             <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold text-white mb-8 md:mb-12 leading-tight md:leading-[1.08] tracking-tight text-balance font-['Manrope',sans-serif] drop-shadow-xl capitalize">
-              innovation starts here. <br className="hidden sm:block" />
+              {heroTitle} <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-blue-200 to-cyan-200 block mt-2 sm:mt-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
-                Master the skills, lead the future.
+                {heroSubtitle}
               </span>
             </h1>
           </motion.div>
@@ -60,11 +65,9 @@ const HeroSection = () => {
             </a>
 
             {/* XGEN Hub Logo - Clean, Minimal Focal Point */}
-            <a 
-              href="https://hub.xgened.email" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="text-white transition-all duration-300 hover:scale-110 flex items-center justify-center" 
+            <a
+              href="/hub"
+              className="text-white transition-all duration-300 hover:scale-110 flex items-center justify-center"
               aria-label="Visit XGEN Hub"
             >
               <img 

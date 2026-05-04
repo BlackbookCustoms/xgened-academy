@@ -131,14 +131,15 @@ for (const def of collections) {
   }
 }
 
-// Seed default site_content rows so the admin Site Content tab has something
-// to render the first time you open it. Idempotent — skips existing keys.
+// Seed/upsert default site_content rows so the admin Site Content tab has
+// something to render. Existing rows have their *label/kind* refreshed but
+// *value* is preserved (so we don't clobber edits made via the admin UI).
 const seeds = [
   { key: 'contact_email',          label: 'Contact email',         kind: 'text',      value: 'info@xgenacademy.com' },
   { key: 'contact_phone',          label: 'Contact phone',         kind: 'text',      value: '+1 (661) 588-3841' },
   { key: 'contact_address',        label: 'Contact address',       kind: 'multiline', value: '10120 Rosedale Highway\nBakersfield, CA 93312' },
-  { key: 'homepage_hero_title',    label: 'Homepage hero title',   kind: 'text',      value: 'Capacity to THINK.' },
-  { key: 'homepage_hero_subtitle', label: 'Homepage hero subtitle',kind: 'multiline', value: 'Building tomorrow\'s technical leaders through ASE-aligned framework.' },
+  { key: 'homepage_hero_title',    label: 'Homepage hero title',   kind: 'text',      value: 'innovation starts here.' },
+  { key: 'homepage_hero_subtitle', label: 'Homepage hero subtitle',kind: 'multiline', value: 'Master the skills, lead the future.' },
   { key: 'qr_hero_title',          label: 'QR landing hero title', kind: 'text',      value: 'Your Future Starts Here' },
   { key: 'qr_video_url',           label: 'QR landing video URL',  kind: 'url',       value: '' },
   { key: 'notifications_email',    label: 'Notifications recipient',kind: 'text',     value: 'admin@xgened.email' },
@@ -147,8 +148,10 @@ const seeds = [
 
 for (const s of seeds) {
   try {
-    await pb.collection('site_content').getFirstListItem(`key = '${s.key}'`);
-    console.log(`✓ site_content[${s.key}] already seeded`);
+    const existing = await pb.collection('site_content').getFirstListItem(`key = '${s.key}'`);
+    // Refresh label/kind in case they evolved; preserve user-edited value.
+    await pb.collection('site_content').update(existing.id, { label: s.label, kind: s.kind });
+    console.log(`✓ site_content[${s.key}] kept value, label/kind refreshed`);
   } catch {
     try {
       await pb.collection('site_content').create(s);
