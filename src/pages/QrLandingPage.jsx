@@ -7,13 +7,14 @@ import { Button } from '@/components/ui/button';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactForm from '@/components/ContactForm';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
-// TODO (admin CMS): make this editable from /admin-dashboard so the
-// flyer video can be swapped without a redeploy.
-const HERO_VIDEO_URL = 'https://horizons-cdn.hostinger.com/602d15e0-cb37-4edd-8704-8301471c23c7/qr-hero-placeholder.mp4';
 const HERO_POSTER_URL = 'https://images.unsplash.com/photo-1596986952526-3be237187071?w=1920&q=80';
 
 const QrLandingPage = () => {
+  const { get } = useSiteContent();
+  const heroTitle = get('qr_hero_title', 'Your Future Starts Here');
+  const heroVideoUrl = get('qr_video_url', '');
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Helmet>
@@ -24,16 +25,23 @@ const QrLandingPage = () => {
       <Header />
 
       <section className="relative w-full h-screen overflow-hidden flex items-center justify-center">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={HERO_POSTER_URL}
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src={HERO_VIDEO_URL} type="video/mp4" />
-        </video>
+        {heroVideoUrl ? (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster={HERO_POSTER_URL}
+            className="absolute inset-0 w-full h-full object-cover"
+          >
+            <source src={heroVideoUrl} type="video/mp4" />
+          </video>
+        ) : (
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${HERO_POSTER_URL})` }}
+          />
+        )}
 
         <div className="absolute inset-0 bg-black/55" />
 
@@ -47,7 +55,7 @@ const QrLandingPage = () => {
             XGEN Academy
           </p>
           <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
-            Your Future <span className="text-blue-400">Starts Here</span>
+            {heroTitle}
           </h1>
           <p className="text-xl md:text-2xl text-gray-200 mb-12 leading-relaxed">
             Sixteen weeks. ASE-aligned curriculum. Real bay training.

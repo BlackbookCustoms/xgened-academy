@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Save, RefreshCw, Settings, CheckCircle } from 'lucide-react';
+import { Save, RefreshCw, Settings } from 'lucide-react';
 import { pb } from '@/lib/customSupabaseClient';
+import { invalidateSiteContent } from '@/hooks/useSiteContent';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 
@@ -35,7 +36,8 @@ const SiteContentTab = () => {
       for (const r of changed) {
         await pb.collection('site_content').update(r.id, { value: draft[r.key] });
       }
-      toast({ title: 'Saved', description: `${changed.length} change${changed.length === 1 ? '' : 's'} written.` });
+      invalidateSiteContent();
+      toast({ title: 'Saved', description: `${changed.length} change${changed.length === 1 ? '' : 's'} written. Refresh the public page to see updates.` });
       await load();
     } catch (err) {
       toast({ title: 'Save failed', description: err?.message, variant: 'destructive' });
