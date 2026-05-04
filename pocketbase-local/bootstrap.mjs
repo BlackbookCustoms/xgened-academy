@@ -141,6 +141,8 @@ const seeds = [
   { key: 'homepage_hero_subtitle', label: 'Homepage hero subtitle',kind: 'multiline', value: 'Building tomorrow\'s technical leaders through ASE-aligned framework.' },
   { key: 'qr_hero_title',          label: 'QR landing hero title', kind: 'text',      value: 'Your Future Starts Here' },
   { key: 'qr_video_url',           label: 'QR landing video URL',  kind: 'url',       value: '' },
+  { key: 'notifications_email',    label: 'Notifications recipient',kind: 'text',     value: 'admin@xgened.email' },
+  { key: 'public_site_url',        label: 'Public site URL',       kind: 'url',       value: 'http://localhost:3000' },
 ];
 
 for (const s of seeds) {
