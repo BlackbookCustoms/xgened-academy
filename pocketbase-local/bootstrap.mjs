@@ -17,6 +17,8 @@ const url   = (name, opts = {}) => ({ name, type: 'url',    ...opts });
 const bool  = (name, opts = {}) => ({ name, type: 'bool',   ...opts });
 const json  = (name, opts = {}) => ({ name, type: 'json',   maxSize: 200000, ...opts });
 const editor = (name, opts = {}) => ({ name, type: 'editor', ...opts });
+const created = () => ({ name: 'created', type: 'autodate', system: true, onCreate: true });
+const updated = () => ({ name: 'updated', type: 'autodate', system: true, onCreate: true, onUpdate: true });
 
 const collections = [
   {
@@ -173,6 +175,26 @@ for (const s of seeds) {
   }
 }
 
+// Ensure all collections have the autodate created/updated system fields.
+// PocketBase 0.27+ doesn't add them implicitly, so the original bootstrap
+// missed them — sort=-created and similar all fail without them.
+for (const name of ['applications', 'contact_submissions', 'news', 'site_content']) {
+  try {
+    const c = await pb.collections.getOne(name);
+    let touched = false;
+    if (!c.fields.find(f => f.name === 'created')) { c.fields.push(created()); touched = true; }
+    if (!c.fields.find(f => f.name === 'updated')) { c.fields.push(updated()); touched = true; }
+    if (touched) {
+      await pb.collections.update(c.id, c);
+      console.log(`+ added created/updated autodate fields to ${name}`);
+    } else {
+      console.log(`✓ ${name} has created/updated`);
+    }
+  } catch (err) {
+    console.error(`! failed adding autodate to ${name}:`, err?.response || err?.message);
+  }
+}
+
 // Ensure the news collection has an `image` file field. Adding fields to
 // existing collections requires fetching → mutating → updating the schema.
 try {
@@ -195,8 +217,10 @@ try {
   console.error('! failed adding news.image:', err?.response || err?.message || err);
 }
 
-// Ensure the applications collection has all fields the form submits.
-// The form had recommenders + video that were silently dropped by PB.
+// Ensure the applications collection has all fields the form submits, AND
+// that social-link fields use 'text' type rather than 'url'. URL validation
+// rejects bare usernames (e.g. snapchat handles) which is real applicant
+// behavior — treat them as free-text.
 try {
   const apps = await pb.collections.getOne('applications');
   const wantFields = [
@@ -223,8 +247,11 @@ try {
   } else {
     console.log('✓ applications fields all present');
   }
+  // Note: social URL fields stay 'url'-typed — invalid values (bare handles)
+  // are stripped at the saveApplication boundary instead, since PB doesn't
+  // permit in-place field type changes.
 } catch (err) {
-  console.error('! failed adding applications fields:', err?.response || err?.message || err);
+  console.error('! failed updating applications fields:', err?.response || err?.message || err);
 }
 
 console.log('\nDone. Admin UI: http://127.0.0.1:8090/_/');

@@ -1,8 +1,36 @@
 import { supabase } from '@/lib/customSupabaseClient';
 
+// PocketBase URL/email-typed fields reject empty strings + bare-handle values
+// as "invalid format". We normalize at the submit boundary so an applicant
+// typing "myhandle" into Snapchat doesn't block the whole submission.
+const URL_FIELDS = new Set([
+  'facebook_url', 'instagram_url', 'twitter_url', 'tiktok_url', 'snapchat_url',
+  'video_testimonial_url',
+]);
+const EMAIL_FIELDS = new Set([
+  'parent_email', 'recommender_1_email', 'recommender_2_email',
+]);
+
+const looksLikeUrl = (v) => {
+  try { new URL(v); return true; } catch { return false; }
+};
+const looksLikeEmail = (v) =>
+  typeof v === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+const sanitize = (obj) => {
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (v === '' || v === null || v === undefined) continue;
+    if (URL_FIELDS.has(k) && !looksLikeUrl(v)) continue;       // drop "myhandle"
+    if (EMAIL_FIELDS.has(k) && !looksLikeEmail(v)) continue;   // drop typos
+    out[k] = v;
+  }
+  return out;
+};
+
 export const saveApplication = async (applicationData, applicationType = 'student', employerData = null) => {
   try {
-    const dataToSave = {
+    const dataToSave = sanitize({
       ...applicationData,
       application_type: applicationType,
       employer_owner_name: employerData ? employerData.owner_name : null,
@@ -10,8 +38,8 @@ export const saveApplication = async (applicationData, applicationType = 'studen
       employer_business_address: employerData ? employerData.business_address : null,
       employer_phone: employerData ? employerData.phone_number : null,
       employer_reason: employerData ? employerData.reason_for_enrollment : null,
-      status: 'pending' // Default status
-    };
+      status: 'pending',
+    });
 
     const { data, error } = await supabase
       .from('applications')
