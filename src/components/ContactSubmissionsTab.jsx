@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Search, ArrowUpDown, AlertCircle, Eye, RefreshCw, MessageSquare, Download } from 'lucide-react';
 import { supabase } from '@/lib/customSupabaseClient';
 import { exportContactsCSV } from '@/lib/applicationUtils';
+import { relativeTime, fullTimestamp } from '@/lib/relativeTime';
 import { Button } from '@/components/ui/button';
 import ContactSubmissionDetailModal from './ContactSubmissionDetailModal';
 
@@ -137,11 +138,9 @@ const ContactSubmissionsTab = () => {
                       {sub.message}
                     </p>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    {new Date(sub.created_at).toLocaleDateString()}
-                    <div className="text-xs text-gray-400">
-                      {new Date(sub.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                    </div>
+                  <td className="px-6 py-4 whitespace-nowrap" title={fullTimestamp(sub.created_at)}>
+                    <div className="text-gray-900">{relativeTime(sub.created_at)}</div>
+                    <div className="text-xs text-gray-400">{new Date(sub.created_at).toLocaleDateString()}</div>
                   </td>
                   <td className="px-6 py-4 text-right">
                     <Button 

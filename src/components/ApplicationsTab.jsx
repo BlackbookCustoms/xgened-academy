@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Search, Filter, RefreshCw, Eye, AlertCircle, FileText, Calendar, Mail, Download, CheckCircle2, XCircle, Clock } from 'lucide-react';
 import { supabase } from '@/lib/customSupabaseClient';
 import { exportToCSV } from '@/lib/applicationUtils';
+import { relativeTime, fullTimestamp } from '@/lib/relativeTime';
 import ApplicationDetailModal from '@/components/ApplicationDetailModal';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
@@ -186,7 +187,9 @@ const ApplicationsTab = () => {
                       <span className="uppercase text-xs font-bold tracking-wider text-gray-500 bg-gray-100 px-2 py-1 rounded">{app.application_type || 'Student'}</span>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="flex items-center gap-1.5 text-gray-600"><Calendar size={14} />{new Date(app.created_at || app.created).toLocaleDateString()}</div>
+                      <div className="flex items-center gap-1.5 text-gray-600" title={fullTimestamp(app.created_at || app.created)}>
+                        <Calendar size={14} />{relativeTime(app.created_at || app.created)}
+                      </div>
                     </td>
                     <td className="px-6 py-4">{statusBadge(app.status)}</td>
                     <td className="px-6 py-4 text-right">

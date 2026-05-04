@@ -3,6 +3,7 @@ import { Plus, Edit, Trash2, RefreshCw, Newspaper, Eye, EyeOff } from 'lucide-re
 import { useNews } from '@/contexts/NewsContext';
 import NewsForm from '@/components/NewsForm';
 import { Button } from '@/components/ui/button';
+import { relativeTime, fullTimestamp } from '@/lib/relativeTime';
 
 const NewsTab = () => {
   const { news, loading, fetchNews, deleteNews, updateNews } = useNews();
@@ -80,7 +81,7 @@ const NewsTab = () => {
                       ? <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 border border-green-200"><Eye size={12} /> Published</span>
                       : <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200"><EyeOff size={12} /> Draft</span>}
                   </td>
-                  <td className="px-6 py-4 text-gray-600">{new Date(a.updated || a.updated_at || a.created).toLocaleDateString()}</td>
+                  <td className="px-6 py-4 text-gray-600" title={fullTimestamp(a.updated || a.updated_at || a.created)}>{relativeTime(a.updated || a.updated_at || a.created)}</td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex justify-end gap-1">
                       <Button variant="ghost" size="sm" onClick={() => togglePublished(a)} title={a.published ? 'Unpublish' : 'Publish'}>
