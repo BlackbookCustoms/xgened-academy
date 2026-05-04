@@ -20,7 +20,24 @@ const editor = (name, opts = {}) => ({ name, type: 'editor', ...opts });
 const created = () => ({ name: 'created', type: 'autodate', system: true, onCreate: true });
 const updated = () => ({ name: 'updated', type: 'autodate', system: true, onCreate: true, onUpdate: true });
 
+const tracking = {
+  name: 'page_views',
+  type: 'base',
+  listRule: null,        // admin-only
+  viewRule: null,
+  createRule: '',        // anyone can record a visit
+  updateRule: null,
+  deleteRule: null,
+  fields: [
+    text('path',       { required: true }),
+    text('session_id'),
+    text('referrer'),
+    created(),
+  ],
+};
+
 const collections = [
+  tracking,
   {
     name: 'applications',
     type: 'base',

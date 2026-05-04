@@ -4,7 +4,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from '@/contexts/AuthContext';
 import { HubAuthProvider } from '@/contexts/HubAuthContext';
 import { CartProvider } from '@/hooks/useCart';
+import { useTracker } from '@/hooks/useTracker';
 import AdminProtectedRoute from '@/components/AdminProtectedRoute';
+
+// Mount inside <Router> so useLocation works; renders nothing.
+const Tracker = () => { useTracker(); return null; };
 
 import HomePage from '@/pages/HomePage';
 import ApplyPage from '@/pages/ApplyPage';
@@ -30,6 +34,7 @@ function App() {
     <AuthProvider>
       <CartProvider>
         <Router>
+          <Tracker />
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/apply" element={<ApplyPage />} />
