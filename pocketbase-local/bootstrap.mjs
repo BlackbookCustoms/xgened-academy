@@ -173,4 +173,26 @@ for (const s of seeds) {
   }
 }
 
+// Ensure the news collection has an `image` file field. Adding fields to
+// existing collections requires fetching → mutating → updating the schema.
+try {
+  const news = await pb.collections.getOne('news');
+  if (!news.fields.find(f => f.name === 'image')) {
+    news.fields.push({
+      name: 'image',
+      type: 'file',
+      maxSelect: 1,
+      maxSize: 5242880,                                  // 5 MB
+      mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
+      thumbs: ['400x300', '800x600'],
+    });
+    await pb.collections.update(news.id, news);
+    console.log('+ added news.image file field');
+  } else {
+    console.log('✓ news.image file field already present');
+  }
+} catch (err) {
+  console.error('! failed adding news.image:', err?.response || err?.message || err);
+}
+
 console.log('\nDone. Admin UI: http://127.0.0.1:8090/_/');

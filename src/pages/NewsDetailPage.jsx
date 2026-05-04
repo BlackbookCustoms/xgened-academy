@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { ArrowLeft, Calendar, Clock, ChevronLeft, ChevronRight } from 'lucide-react';
 import { supabase } from '@/lib/customSupabaseClient';
+import { newsImageUrl } from '@/lib/files';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -141,10 +142,10 @@ const NewsDetailPage = () => {
         </button>
 
         <article className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
-          {article.image_url && (
+          {newsImageUrl(article, { thumb: '1200x900' }) && (
             <div className="w-full h-64 md:h-[400px] overflow-hidden">
-              <img 
-                src={article.image_url} 
+              <img
+                src={newsImageUrl(article, { thumb: '1200x900' })}
                 alt={article.title}
                 className="w-full h-full object-cover"
               />

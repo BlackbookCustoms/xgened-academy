@@ -12,7 +12,13 @@ const NewsListPage = () => {
     loading
   } = useNews();
   const [searchTerm, setSearchTerm] = useState('');
-  const filteredNews = news.filter(article => article.title.toLowerCase().includes(searchTerm.toLowerCase()) || article.description?.toLowerCase().includes(searchTerm.toLowerCase()));
+  // Public list shows only published articles. Admin tab uses the same
+  // useNews() data and renders both drafts + published.
+  const filteredNews = news.filter(article =>
+    article.published &&
+    (article.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      article.description?.toLowerCase().includes(searchTerm.toLowerCase()))
+  );
   return <div className="min-h-screen flex flex-col bg-gray-50">
       <Helmet>
         <title>Latest News - XGEN Academy</title>

@@ -2,21 +2,23 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { newsImageUrl } from '@/lib/files';
 
 const NewsCard = ({ article }) => {
   const navigate = useNavigate();
+  const cover = newsImageUrl(article, { thumb: '400x300' });
 
   return (
-    <motion.div 
+    <motion.div
       whileHover={{ y: -5, scale: 1.02 }}
       className="news-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer border border-gray-100 flex flex-col h-full"
       onClick={() => navigate(`/news/${article.id}`)}
     >
       <div className="relative h-48 overflow-hidden bg-gray-100">
-        {article.image_url ? (
-          <img 
-            src={article.image_url} 
-            alt={article.title} 
+        {cover ? (
+          <img
+            src={cover}
+            alt={article.title}
             className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
           />
         ) : (

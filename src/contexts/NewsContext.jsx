@@ -61,9 +61,11 @@ export const NewsProvider = ({ children }) => {
   const updateNews = async (id, newsData) => {
     setLoading(true);
     try {
+      // PocketBase auto-stamps the system `updated` field; pass the payload
+      // through as-is so FormData uploads work for file fields.
       const { data, error } = await supabase
         .from('news')
-        .update({ ...newsData, updated_at: new Date().toISOString() })
+        .update(newsData)
         .eq('id', id)
         .select()
         .single();
