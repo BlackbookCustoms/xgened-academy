@@ -95,3 +95,61 @@ onRecordAfterCreateSuccess((e) => {
   }
   e.next();
 }, "contact_submissions");
+
+// Application status change → email the applicant
+onRecordAfterUpdateSuccess((e) => {
+  try {
+    const escape = (text) => String(text || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+    const r = e.record;
+    const oldStatus = String(r.original().get("status") || "").toLowerCase();
+    const newStatus = String(r.get("status") || "").toLowerCase();
+    if (oldStatus === newStatus) { e.next(); return; }
+
+    const applicantEmail = r.get("email");
+    if (!applicantEmail) { e.next(); return; }
+
+    let from = "noreply@xgened.email";
+    try { from = $app.settings().meta.senderAddress || from; } catch (_) {}
+
+    const firstName = r.get("first_name") || "there";
+    const templates = {
+      accepted: {
+        subject: "Your XGEN Academy application has been accepted! 🎉",
+        body: "<h2>Congratulations, " + escape(firstName) + "!</h2>" +
+              "<p>Your application to XGEN Academy has been <strong>accepted</strong>. " +
+              "Our team will be in touch shortly with next steps.</p>" +
+              "<p>Welcome aboard.<br>— XGEN Academy</p>",
+      },
+      rejected: {
+        subject: "Update on your XGEN Academy application",
+        body: "<p>Hi " + escape(firstName) + ",</p>" +
+              "<p>Thank you for your interest in XGEN Academy. After careful review, we are " +
+              "unable to move forward with your application at this time. We wish you the " +
+              "very best in your career journey.</p><p>— XGEN Academy</p>",
+      },
+      reviewing: {
+        subject: "Your XGEN Academy application is under review",
+        body: "<p>Hi " + escape(firstName) + ",</p>" +
+              "<p>Just a quick note: your application has moved to the <strong>review</strong> " +
+              "stage. Our team is taking a closer look. You'll hear from us with a decision soon.</p>" +
+              "<p>— XGEN Academy</p>",
+      },
+    };
+    const t = templates[newStatus];
+    if (!t) { e.next(); return; }
+
+    const msg = new MailerMessage({
+      from: { address: from, name: "XGEN Academy" },
+      to:   [{ address: applicantEmail }],
+      subject: t.subject,
+      html: t.body,
+    });
+    $app.newMailClient().send(msg);
+    $app.logger().info("notify: sent applicant status email", "to", applicantEmail, "status", newStatus);
+  } catch (err) {
+    $app.logger().error("notify: failed to send applicant status email", "error", String(err));
+  }
+  e.next();
+}, "applications");
