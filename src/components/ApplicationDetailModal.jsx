@@ -101,14 +101,26 @@ const ApplicationDetailModal = ({ application, onClose, onUpdateStatus }) => {
               <option value="rejected">Rejected</option>
             </select>
           </div>
-          <Button 
-            onClick={handleUpdateStatus} 
-            disabled={isUpdating || status === application.status}
-            className="w-full sm:w-auto gap-2 bg-blue-600 hover:bg-blue-700 text-white"
-          >
-            {isUpdating ? <Activity className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-            Update Status
-          </Button>
+          <div className="flex gap-2 w-full sm:w-auto">
+            {application.email && (
+              <a
+                href={`mailto:${application.email}?subject=${encodeURIComponent(`Re: Your XGEN Academy application (#${String(application.id || '').slice(0, 8)})`)}&body=${encodeURIComponent(`Hi ${application.first_name || ''},\n\n\n\n— XGEN Academy`)}`}
+                className="flex-1 sm:flex-initial"
+              >
+                <Button variant="outline" className="w-full gap-2">
+                  <Mail className="w-4 h-4" /> Email applicant
+                </Button>
+              </a>
+            )}
+            <Button
+              onClick={handleUpdateStatus}
+              disabled={isUpdating || status === application.status}
+              className="flex-1 sm:flex-initial gap-2 bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              {isUpdating ? <Activity className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+              Update Status
+            </Button>
+          </div>
         </div>
 
         {/* Content */}
