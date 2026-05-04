@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, User, Mail, Phone, Calendar, MessageSquare, Trash2, AlertCircle } from 'lucide-react';
+import { X, User, Mail, Phone, Calendar, MessageSquare, Trash2, AlertCircle, Reply } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/lib/customSupabaseClient';
 import { useToast } from '@/components/ui/use-toast';
@@ -85,10 +85,10 @@ const ContactSubmissionDetailModal = ({ submission, onClose, onRefresh }) => {
         </div>
 
         {/* Footer */}
-        <div className="p-6 border-t bg-gray-50 flex justify-between items-center">
-          <Button 
-            variant="destructive" 
-            onClick={handleDelete} 
+        <div className="p-6 border-t bg-gray-50 flex flex-wrap justify-between items-center gap-3">
+          <Button
+            variant="destructive"
+            onClick={handleDelete}
             disabled={isDeleting}
             className="gap-2"
           >
@@ -99,9 +99,16 @@ const ContactSubmissionDetailModal = ({ submission, onClose, onRefresh }) => {
             )}
             Delete Submission
           </Button>
-          <Button variant="outline" onClick={onClose}>
-            Close
-          </Button>
+          <div className="flex gap-2">
+            <a
+              href={`mailto:${submission.email}?subject=${encodeURIComponent('Re: Your message to XGEN Academy')}&body=${encodeURIComponent(`Hi ${submission.name || ''},\n\n\n\n\n— XGEN Academy\n\n--- On ${new Date(submission.created_at).toLocaleString()} you wrote ---\n${submission.message}`)}`}
+            >
+              <Button className="gap-2 bg-blue-600 hover:bg-blue-700">
+                <Reply size={16} /> Reply by email
+              </Button>
+            </a>
+            <Button variant="outline" onClick={onClose}>Close</Button>
+          </div>
         </div>
       </div>
     </div>
