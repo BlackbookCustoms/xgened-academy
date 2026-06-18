@@ -1,4 +1,4 @@
-const ADMIN_EMAILS = (import.meta.env.VITE_ADMIN_EMAILS || '1@xgened.email')
+const ADMIN_EMAILS = (import.meta.env.VITE_ADMIN_EMAILS || '1@xgen.academy')
   .toLowerCase()
   .split(',')
   .map((e) => e.trim())

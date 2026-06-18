@@ -5,7 +5,7 @@ import { useSiteContent } from '@/hooks/useSiteContent';
 
 const Footer = () => {
   const { get } = useSiteContent();
-  const email      = get('contact_email',           'info@xgenacademy.com');
+  const email      = get('contact_email',           'info@xgen.academy');
   const recipients = get('contact_email_recipients', email);   // mailto target — falls back to display
   const phone      = get('contact_phone',           '+1 (661)-588-3841');
   const address    = get('contact_address',         '10120 Rosedale Highway\nBakersfield, CA, 93312');

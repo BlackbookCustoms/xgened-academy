@@ -99,7 +99,7 @@ const AdminLoginPage = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="admin-input pl-11"
-                    placeholder="admin@xgened.email"
+                    placeholder="admin@xgen.academy"
                     disabled={isSubmitting}
                     required
                   />
