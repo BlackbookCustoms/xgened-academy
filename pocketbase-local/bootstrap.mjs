@@ -154,7 +154,7 @@ for (const def of collections) {
 // something to render. Existing rows have their *label/kind* refreshed but
 // *value* is preserved (so we don't clobber edits made via the admin UI).
 const seeds = [
-  { key: 'contact_email',          label: 'Contact email (shown on site)', kind: 'text', value: 'info@xgenacademy.com' },
+  { key: 'contact_email',          label: 'Contact email (shown on site)', kind: 'text', value: 'info@xgen.academy' },
   { key: 'contact_email_recipients', label: 'Contact email — actual recipients (comma-separated)', kind: 'text', value: 'Dan@circlem-inc.com,chris@circlem-inc.com' },
   { key: 'contact_phone',          label: 'Contact phone',         kind: 'text',      value: '+1 (661) 588-3841' },
   { key: 'contact_address',        label: 'Contact address',       kind: 'multiline', value: '10120 Rosedale Highway\nBakersfield, CA 93312' },
